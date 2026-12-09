@@ -1,0 +1,27 @@
+[project]
+name = "privacam-models"
+version = "0"
+description = "Publisher of model releases"
+requires-python = ">=3.12,<3.14"
+dependencies = ["numpy", "onnxruntime"]
+
+[dependency-groups]
+dev = ["onnx", "pytest", "ruff"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM", "PTH", "RUF", "BLE"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S603", "S607"]
+"publisher/sandbox.py" = ["S603"]

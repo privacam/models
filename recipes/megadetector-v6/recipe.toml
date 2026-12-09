@@ -1,0 +1,11 @@
+# Re-published unchanged under its upstream hash (no conversion).
+id = "megadetector-v6"
+kind = "as-downloaded"
+license = "AGPL-3.0 (MegaDetector model zoo; the Zenodo record states CC-BY-4.0)"
+license_confirmed = true
+
+[[source]]
+name = "megadetector_v6_c.onnx"
+url = "https://zenodo.org/records/15398270/files/MDV6-yolov9-c.onnx?download=1"
+bytes = 101437043
+sha256 = "ef9d9e8cc767d7bc987c529e7596604f67ef577c3f6f0af8ecd97d23afa90355"

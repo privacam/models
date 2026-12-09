@@ -1,0 +1,11 @@
+# Re-published unchanged under its upstream hash (no conversion).
+id = "yolox-m"
+kind = "as-downloaded"
+license = "Apache-2.0 (Megvii-BaseDetection/YOLOX)"
+license_confirmed = true
+
+[[source]]
+name = "yolox_m.onnx"
+url = "https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_m.onnx"
+bytes = 101259744
+sha256 = "21ff6cfdeb53b013bac2249599e55f00bff3cfdfdab37ed7a4620818c1d15b3f"

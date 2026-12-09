@@ -1,0 +1,9 @@
+# Untrusted downloads, conversion output and staged releases
+/downloads/
+/work/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+.DS_Store

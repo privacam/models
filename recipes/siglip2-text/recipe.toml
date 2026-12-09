@@ -1,0 +1,42 @@
+# Google SigLIP 2 base (patch16, 224), the text half, converted from safetensors to ONNX.
+id = "siglip2-text"
+kind = "converted"
+license = "Apache-2.0 (google/siglip2-base-patch16-224, model card)"
+license_confirmed = true
+
+[[source]]
+name = "model.safetensors"
+url = "https://huggingface.co/google/siglip2-base-patch16-224/resolve/75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2/model.safetensors"
+revision = "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2"
+bytes = 1500800904
+sha256 = "612923381c76ec5a9bed335d1c48827e3f2e506ac31b044b63b2031fadee6a0b"
+
+[[source]]
+name = "config.json"
+url = "https://huggingface.co/google/siglip2-base-patch16-224/resolve/75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2/config.json"
+revision = "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2"
+bytes = 253
+sha256 = "fe8b5fe6d5734360678fd71c11c21e1ea3364bd8598d34295d9206335973ffd7"
+
+[[source]]
+name = "tokenizer.json"
+url = "https://huggingface.co/google/siglip2-base-patch16-224/resolve/75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2/tokenizer.json"
+revision = "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2"
+bytes = 34363039
+sha256 = "cb9140fae3ac5122c972d37adf83e1248471a38147ad76f8215c8872c6fd8322"
+
+[[output]]
+name = "siglip2_text.onnx"
+
+[[output]]
+name = "tokenizer.json"
+
+[[output]]
+name = "score.json"
+
+# Lowest per-sample cosine against the original PyTorch embedding (0.9999998 was measured
+# for the picture half; the text half uses the same threshold).
+[[parity]]
+file = "siglip2_text.onnx"
+reference = "parity/siglip2_text.npz"
+threshold = 0.9999998

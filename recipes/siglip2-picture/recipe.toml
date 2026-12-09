@@ -1,0 +1,29 @@
+# Google SigLIP 2 base (patch16, 224), the picture half, converted from safetensors to ONNX.
+id = "siglip2-picture"
+kind = "converted"
+license = "Apache-2.0 (google/siglip2-base-patch16-224, model card)"
+license_confirmed = true
+
+[[source]]
+name = "model.safetensors"
+url = "https://huggingface.co/google/siglip2-base-patch16-224/resolve/75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2/model.safetensors"
+revision = "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2"
+bytes = 1500800904
+sha256 = "612923381c76ec5a9bed335d1c48827e3f2e506ac31b044b63b2031fadee6a0b"
+
+[[source]]
+name = "config.json"
+url = "https://huggingface.co/google/siglip2-base-patch16-224/resolve/75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2/config.json"
+revision = "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2"
+bytes = 253
+sha256 = "fe8b5fe6d5734360678fd71c11c21e1ea3364bd8598d34295d9206335973ffd7"
+
+[[output]]
+name = "siglip2_picture_half.onnx"
+
+# Lowest per-sample cosine against the original PyTorch embedding (0.9999998 was measured
+# for the picture half; the text half uses the same threshold).
+[[parity]]
+file = "siglip2_picture_half.onnx"
+reference = "parity/siglip2_picture.npz"
+threshold = 0.9999998

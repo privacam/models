@@ -1,0 +1,11 @@
+# Re-published unchanged under its upstream hash (no conversion).
+id = "plate-detector"
+kind = "as-downloaded"
+license = "MIT (ankandrew/open-image-models; none is stated for the model file itself)"
+license_confirmed = true
+
+[[source]]
+name = "plate_detector.onnx"
+url = "https://github.com/ankandrew/open-image-models/releases/download/assets/yolo-v9-t-640-license-plates-end2end.onnx"
+bytes = 7835770
+sha256 = "c3c1026ca7d0585dd88084d68182dd897113712fa734ae1557ca70174440c076"
