@@ -11,7 +11,7 @@ re-published unchanged or converted to ONNX, with its license and a manifest of 
 | `megadetector-v6` | as downloaded | AGPL-3.0 (see Licenses) |
 | `plate-detector` | as downloaded | MIT (see Licenses) |
 | `siglip2-picture`, `siglip2-text` | converted to ONNX | Apache-2.0 |
-| `speciesnet-crop` | converted to ONNX | not confirmed, so not published |
+| `speciesnet-crop` | converted to ONNX | Apache-2.0 |
 
 ## Licenses
 

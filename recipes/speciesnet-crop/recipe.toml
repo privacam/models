@@ -1,20 +1,22 @@
 # Google SpeciesNet v4.0.3a crop classifier, converted from a PyTorch pickle to ONNX.
 id = "speciesnet-crop"
 kind = "converted"
-license = "Apache-2.0 per the model card, not confirmed for redistribution"
+license = "Apache-2.0 (google/speciesnet, Kaggle PyTorch v4.0.3a)"
 license_confirmed = true
 
-# Kaggle needs a login, so this file is placed by hand in
-# downloads/speciesnet-crop/ (the tool never holds a Kaggle credential). It is a pickle:
-# nothing loads it before the hash below has matched, and only convert.py, in the sandbox.
+# classifier.pt is a pickle: nothing loads it before the hash below has matched, and only
+# convert.py, in the sandbox.
 [[source]]
 name = "classifier.pt"
-bytes = 1073741824                                                          # cap, not the exact size: unknown until the file is placed
+url = "https://www.kaggle.com/api/v1/models/google/speciesnet/pyTorch/v4.0.3a/1/download/always_crop_99710272_22x8_v12_epoch_00148.pt"
+bytes = 224393837
 sha256 = "d099632044e92a0446869e06e5eb282e24706d5266b4acf5b42f5f23e2b50ade"
 
-# GAP: convert.py also needs the model's labels file as labels.txt. Its size and SHA-256 are
-# not recorded anywhere yet (only the .pt hash is), and a hash is never invented.
-# Add a [[source]] for it (name = "labels.txt") before the first publish.
+[[source]]
+name = "labels.txt"
+url = "https://www.kaggle.com/api/v1/models/google/speciesnet/pyTorch/v4.0.3a/1/download/always_crop_99710272_22x8_v12_epoch_00148.labels.20260609.txt"
+bytes = 255693
+sha256 = "e0c41415d9b29dfd6d2e2494205d1197d28595cc6f69cb129495f9827155547e"
 
 [[output]]
 name = "speciesnet_crop_v4_0_3a.onnx"

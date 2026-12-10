@@ -18,15 +18,16 @@ def test_every_recipe_in_the_repo_is_valid():
         assert recipe.load(REAL, model_id).id == model_id
 
 
-@pytest.mark.parametrize("model_id", ["speciesnet-crop"])
-def test_models_with_unconfirmed_licenses_are_refused(model_id):
-    with pytest.raises(recipe.RecipeError, match="license is not confirmed"):
-        recipe.refuse_unconfirmed_license(recipe.load(REAL, model_id))
-
-
 @pytest.mark.parametrize(
     "model_id",
-    ["yolox-s", "megadetector-v6", "plate-detector", "siglip2-picture", "siglip2-text"],
+    [
+        "yolox-s",
+        "megadetector-v6",
+        "plate-detector",
+        "siglip2-picture",
+        "siglip2-text",
+        "speciesnet-crop",
+    ],
 )
 def test_confirmed_licenses_pass(model_id):
     recipe.refuse_unconfirmed_license(recipe.load(REAL, model_id))
