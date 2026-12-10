@@ -49,12 +49,12 @@ def main(argv: list[str]) -> int:
     arguments = parser.parse_args(argv)
     ask = _approve if arguments.yes else _ask
     tools = release.Tools(fetch_https, subprocess.run, ask, print, _git, sys.platform)
-    if arguments.command == "publish-all":
-        summary = release.publish_all(ROOT, tools)
-        if summary.failed:
-            return 1
-        return 2 if summary.declined else 0
     try:
+        if arguments.command == "publish-all":
+            summary = release.publish_all(ROOT, tools)
+            if summary.failed:
+                return 1
+            return 2 if summary.declined else 0
         outcome = release.publish(arguments.model_id, arguments.release, ROOT, tools)
     except release.STOPS as error:
         print(f"error: {error}", file=sys.stderr)

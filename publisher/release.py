@@ -50,8 +50,14 @@ class Tools:
 
 def _recipe_commit(git: Callable[[list[str]], str]) -> str:
     try:
-        if git(["status", "--porcelain"]).strip():
-            raise PublishError("commit or discard your changes first: the manifest names a commit")
+        changes = git(["status", "--porcelain"]).splitlines()
+        if changes:
+            listed = "\n".join(f"  {line}" for line in changes)
+            raise PublishError(
+                "Nothing was uploaded: a release names the commit it was made from, and these "
+                f"changes are not committed:\n{listed}\n"
+                "Commit them (git add, git commit, git push) or discard them, then run this again."
+            )
         return git(["rev-parse", "HEAD"]).strip()
     except (subprocess.SubprocessError, OSError) as error:
         raise PublishError(f"cannot read the recipe commit: {error}") from error
@@ -123,6 +129,7 @@ def publish(model_id: str, release: int | None, root: Path, tools: Tools) -> Out
     """
     if release is not None and release < 1:
         raise PublishError("the release number starts at 1")
+    commit = _recipe_commit(tools.git)
     spec = recipe.load(root / "recipes", model_id)
     recipe.refuse_unconfirmed_license(spec)
     existing = _published(model_id, tools)
@@ -133,7 +140,6 @@ def publish(model_id: str, release: int | None, root: Path, tools: Tools) -> Out
         release = existing[-1] + 1 if existing else 1
     elif release in existing:
         raise PublishError(f"{model_id}-v{release} already exists")
-    commit = _recipe_commit(tools.git)
     tag = f"{model_id}-v{release}"
 
     source_dir = download.obtain_sources(spec, root / "downloads", tools.fetch)
@@ -202,7 +208,9 @@ def publish_all(root: Path, tools: Tools) -> Summary:
     not confirmed is skipped, and each release is asked for on its own. A model that stops with
     an error is reported and the rest still run.
     """
+    _recipe_commit(tools.git)  # an uncommitted tree stops the run before any model
     ended: dict[str, list[str]] = {}
+    errors: dict[str, str] = {}
     for path in sorted((root / "recipes").glob("*/recipe.toml")):
         model_id = path.parent.name
         tools.say(f"== {model_id}")
@@ -214,6 +222,7 @@ def publish_all(root: Path, tools: Tools) -> Summary:
             outcome = publish(model_id, None, root, tools).value
         except STOPS as error:
             tools.say(f"error: {error}")
+            errors[model_id] = str(error)
             outcome = "failed"
         ended.setdefault(outcome, []).append(model_id)
     summary = Summary(**{key: tuple(ids) for key, ids in ended.items()})
@@ -221,4 +230,6 @@ def publish_all(root: Path, tools: Tools) -> Summary:
     for key, ids in vars(summary).items():
         if ids:
             tools.say(f"{key}: {', '.join(ids)}")
+    for model_id, message in errors.items():
+        tools.say(f"\nwhy {model_id} failed:\n{message}")
     return summary

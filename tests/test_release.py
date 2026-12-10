@@ -329,3 +329,34 @@ def test_every_confirmed_recipe_has_its_license_text():
         if spec.license_confirmed:
             text = (spec.directory / recipe.LICENSE_FILE).read_text(encoding="utf-8")
             assert text.startswith("Model: ") and "License: " in text, spec.id
+
+
+def test_a_dirty_tree_error_names_the_files_and_what_to_do(tmp_path):
+    root, fakes = _root(tmp_path), Fakes(dirty=True)
+    with pytest.raises(release.PublishError) as stopped:
+        release.publish("m", 1, root, fakes.tools())
+    message = str(stopped.value)
+    assert "\n   M recipes\n" in message
+    assert "Nothing was uploaded" in message and "git commit" in message
+
+
+def test_publish_all_stops_on_a_dirty_tree_before_any_model(tmp_path):
+    root, fakes = _three(tmp_path), Fakes(dirty=True)
+    with pytest.raises(release.PublishError, match="not committed"):
+        release.publish_all(root, fakes.tools())
+    assert fakes.said == [] and fakes.commands == [] and fakes.fetched == []
+
+
+def test_the_command_line_reports_a_dirty_tree_once(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(__main__, "ROOT", tmp_path)  # never the real recipes
+    monkeypatch.setattr(__main__, "_git", lambda arguments: " M recipes\n")
+    assert __main__.main(["publish-all"]) == 1
+    out = capsys.readouterr()
+    assert out.out == "" and out.err.count("not committed") == 1
+
+
+def test_publish_all_repeats_each_error_in_its_summary(tmp_path):
+    root, fakes = _root(tmp_path), Fakes(payload=b"tampered")
+    release.publish_all(root, fakes.tools())
+    summary = "\n".join(fakes.said[fakes.said.index("== summary") :])
+    assert "why m failed" in summary and "SHA-256" in summary

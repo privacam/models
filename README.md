@@ -49,8 +49,9 @@ just publish-all [--yes]
 
 Needs `uv`, `just`, a `gh` login that may write releases here, and macOS for converted models.
 
-1. A recipe with an unconfirmed license stops here. A recipe unchanged since its latest published
-   release (the manifest's `inputs_sha256`) does nothing. The tree must be committed.
+1. An uncommitted tree stops the run before anything else. A recipe with an unconfirmed license
+   stops here. A recipe unchanged since its latest published release (the manifest's
+   `inputs_sha256`) does nothing.
 2. Each source is downloaded over https, with a size cap, and its SHA-256 is checked before
    anything reads it.
 3. A converted model's `convert.py` runs under `sandbox-exec`: no network, an empty environment,

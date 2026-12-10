@@ -21,10 +21,12 @@ fmt:
 # Convert (if needed), check and publish one model; asks before anything is uploaded unless
 # `--yes`. Does nothing when the latest release was made from the same recipe; the release
 # number defaults to one after the latest (`--release N` to choose).
+[no-exit-message]
 publish id *flags:
     uv run python -m publisher publish {{id}} {{flags}}
 
 # Publish every model whose latest release was not made from its recipe; asks before each
 # upload unless `--yes`.
+[no-exit-message]
 publish-all *flags:
     uv run python -m publisher publish-all {{flags}}
