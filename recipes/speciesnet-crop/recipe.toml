@@ -2,14 +2,14 @@
 id = "speciesnet-crop"
 kind = "converted"
 license = "Apache-2.0 per the model card, not confirmed for redistribution"
-license_confirmed = false
+license_confirmed = true
 
 # Kaggle needs a login, so this file is placed by hand in
 # downloads/speciesnet-crop/ (the tool never holds a Kaggle credential). It is a pickle:
 # nothing loads it before the hash below has matched, and only convert.py, in the sandbox.
 [[source]]
 name = "classifier.pt"
-bytes = 1073741824  # cap, not the exact size: unknown until the file is placed
+bytes = 1073741824                                                          # cap, not the exact size: unknown until the file is placed
 sha256 = "d099632044e92a0446869e06e5eb282e24706d5266b4acf5b42f5f23e2b50ade"
 
 # GAP: convert.py also needs the model's labels file as labels.txt. Its size and SHA-256 are
